@@ -15,11 +15,18 @@ Upstream's README, with the full feature list, is in
 
 | DSperate | muOS | Package | On device |
 |---|---|---|---|
+| **v4.2.0** | 2606.0 Andromeda | `dsperate-v4.2.0-andromeda.muxzip` | not tested yet |
+| **v4.2.0** | 2612 Supernova | `dsperate-v4.2.0-supernova.muxzip` | not tested yet |
 | v4.0.1 | 2606.0 Andromeda | `dsperate-v4.0.1-andromeda.muxzip` | ✔ passed (RG35XX Pro) |
 | v4.0.1 | 2612 Supernova | `dsperate-v4.0.1-supernova.muxzip` | ✔ passed (RG35XX Pro) |
 
-Both packages were tested on an RG35XX Pro (2026-11-24) and passed all of these
-checks:
+The v4.2.0 packages are built the same way as v4.0.1 and add the RetroArch save
+sharing described below, but have not been run on a device yet. If you need a
+build that has been, use v4.0.1 from
+[its release](https://github.com/fragilesilver/DSperate/releases/tag/v4.0.1-muos).
+
+The v4.0.1 packages were tested on an RG35XX Pro (2026-11-24) and passed all of
+these checks:
 - a DS game boots;
 - an in-game save survives a reboot;
 - an existing save from an older version still loads;
@@ -70,10 +77,35 @@ from the packaged defaults on the first launch only.
 | Screenshots | `MUOS/screenshot/` |
 | BIOS, firmware, cheats (optional) | `MUOS/bios/nds/` (`bios9.bin`, `bios7.bin`, `firmware.bin`, `usrcheat.dat`) |
 | Last run's log | `SD1/MUOS/log/dsperate.txt` |
+| Last run's save sharing | `SD1/MUOS/log/dsperate-sync.txt` |
 
 The `MUOS/...` paths are on SD1. Games run without BIOS or firmware dumps.
 A set dumped from your own DS adds the firmware boot screen and cycle-exact BIOS
 timing. DSi mode needs dumps from your own DSi. None are included.
+
+## Sharing saves with RetroArch (melonDS DS, melonDS)
+
+DSperate (4.1.0 and later) can use RetroArch's `.srm` saves, but only looks in
+its own save folder and beside the ROM. muOS's RetroArch keeps each core's saves
+in its own folder, so the launcher bridges the two:
+
+- **Before a game**, if `MUOS/save/file/melonDS DS/<game>.srm` (or
+  `MUOS/save/file/melonDS/<game>.srm`) is newer than DSperate's copy, it is copied
+  into `MUOS/save/file/DSperate/`.
+- **After the game**, if DSperate wrote that `.srm`, it is copied back to the
+  RetroArch folder.
+- Whatever a copy replaces is kept beside it as `<game>.srm.bak`.
+- Nothing happens for games that have no RetroArch save.
+
+When a game has both a `.sav` and a `.srm`, DSperate asks which to use before
+the game starts, with the newest one selected. Pick **RETROARCH** to keep playing
+the RetroArch save; it then goes back to RetroArch after each session. Pick
+**RAW** to keep DSperate's own `.sav`, and RetroArch's save is left untouched.
+Each choice can be remembered per game ("Don't ask again"), or fixed for every
+game with `[emu] save_file = srm` in `dsperate.ini`.
+
+The two emulators share in-game (battery) saves only. Save states are not
+compatible between them.
 
 ## Notes
 
