@@ -15,23 +15,19 @@ Upstream's README, with the full feature list, is in
 
 | DSperate | muOS | Package | On device |
 |---|---|---|---|
-| **v4.2.0** | 2606.0 Andromeda | `dsperate-v4.2.0-andromeda.muxzip` | not tested yet |
-| **v4.2.0** | 2612 Supernova | `dsperate-v4.2.0-supernova.muxzip` | not tested yet |
+| **v4.2.0** | 2606.0 Andromeda | `dsperate-v4.2.0-andromeda.muxzip` | ✔ passed (RG35XX Pro) |
+| **v4.2.0** | 2612 Supernova | `dsperate-v4.2.0-supernova.muxzip` | ✔ passed (RG35XX Pro) |
 | v4.0.1 | 2606.0 Andromeda | `dsperate-v4.0.1-andromeda.muxzip` | ✔ passed (RG35XX Pro) |
 | v4.0.1 | 2612 Supernova | `dsperate-v4.0.1-supernova.muxzip` | ✔ passed (RG35XX Pro) |
 
-The v4.2.0 packages are built the same way as v4.0.1 and add the RetroArch save
-sharing described below, but have not been run on a device yet. If you need a
-build that has been, use v4.0.1 from
-[its release](https://github.com/fragilesilver/DSperate/releases/tag/v4.0.1-muos).
-
-The v4.0.1 packages were tested on an RG35XX Pro (2026-11-24) and passed all of
-these checks:
+Each package was tested on an RG35XX Pro (v4.0.1 on 2026-11-24, v4.2.0 on
+2026-12-02) and passed all of these checks:
 - a DS game boots;
 - an in-game save survives a reboot;
 - an existing save from an older version still loads;
 - saving and loading a state works;
-- a DSi game runs at an acceptable speed.
+- a DSi game runs at an acceptable speed;
+- (v4.2.0) a melonDS DS save is shared with DSperate and back.
 
 Other RG35XX models (Plus, H, SP, 2024) use the same H700 SoC and should behave
 the same, but only the Pro has been tested. Handhelds with other chips are not
