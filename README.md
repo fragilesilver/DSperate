@@ -15,25 +15,22 @@ Upstream's README, with the full feature list, is in
 
 | DSperate | muOS | Package | On device |
 |---|---|---|---|
-| **v4.4.2** | 2606.0 Andromeda | `dsperate-v4.4.2-andromeda.muxzip` | not tested yet |
-| **v4.4.2** | 2612 Supernova | `dsperate-v4.4.2-supernova.muxzip` | not tested yet |
+| **v4.4.2** | 2606.0 Andromeda | `dsperate-v4.4.2-andromeda.muxzip` | ✔ passed (RG35XX Pro) |
+| **v4.4.2** | 2612 Supernova | `dsperate-v4.4.2-supernova.muxzip` | ✔ passed (RG35XX Pro) |
 | v4.2.0 | 2606.0 Andromeda | `dsperate-v4.2.0-andromeda.muxzip` | ✔ passed (RG35XX Pro) |
 | v4.2.0 | 2612 Supernova | `dsperate-v4.2.0-supernova.muxzip` | ✔ passed (RG35XX Pro) |
 | v4.0.1 | 2606.0 Andromeda | `dsperate-v4.0.1-andromeda.muxzip` | ✔ passed (RG35XX Pro) |
 | v4.0.1 | 2612 Supernova | `dsperate-v4.0.1-supernova.muxzip` | ✔ passed (RG35XX Pro) |
 
-The v4.4.2 packages are built the same way as v4.2.0 but have not been run on a
-device yet. If you need a build that has been, use
-[v4.2.0](https://github.com/fragilesilver/DSperate/releases/tag/v4.2.0-muos).
-
-The tested packages were run on an RG35XX Pro (v4.0.1 on 2026-11-24, v4.2.0 on
-2026-12-02) and passed all of these checks:
+Each package was tested on an RG35XX Pro (v4.0.1 on 2026-11-24, v4.2.0 on
+2026-12-02, v4.4.2 on 2026-12-10) and passed all of these checks:
 - a DS game boots;
 - an in-game save survives a reboot;
 - an existing save from an older version still loads;
 - saving and loading a state works;
 - a DSi game runs at an acceptable speed;
-- (v4.2.0) a melonDS DS save is shared with DSperate and back.
+- (v4.2.0 and later) a melonDS DS save is shared with DSperate and back;
+- (v4.4.2) the menu keyboard works, and the DSi Menu comes back normally after sleep.
 
 Other RG35XX models (Plus, H, SP, 2024) use the same H700 SoC and should behave
 the same, but only the Pro has been tested. Handhelds with other chips are not
