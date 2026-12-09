@@ -15,12 +15,18 @@ Upstream's README, with the full feature list, is in
 
 | DSperate | muOS | Package | On device |
 |---|---|---|---|
-| **v4.2.0** | 2606.0 Andromeda | `dsperate-v4.2.0-andromeda.muxzip` | ✔ passed (RG35XX Pro) |
-| **v4.2.0** | 2612 Supernova | `dsperate-v4.2.0-supernova.muxzip` | ✔ passed (RG35XX Pro) |
+| **v4.4.2** | 2606.0 Andromeda | `dsperate-v4.4.2-andromeda.muxzip` | not tested yet |
+| **v4.4.2** | 2612 Supernova | `dsperate-v4.4.2-supernova.muxzip` | not tested yet |
+| v4.2.0 | 2606.0 Andromeda | `dsperate-v4.2.0-andromeda.muxzip` | ✔ passed (RG35XX Pro) |
+| v4.2.0 | 2612 Supernova | `dsperate-v4.2.0-supernova.muxzip` | ✔ passed (RG35XX Pro) |
 | v4.0.1 | 2606.0 Andromeda | `dsperate-v4.0.1-andromeda.muxzip` | ✔ passed (RG35XX Pro) |
 | v4.0.1 | 2612 Supernova | `dsperate-v4.0.1-supernova.muxzip` | ✔ passed (RG35XX Pro) |
 
-Each package was tested on an RG35XX Pro (v4.0.1 on 2026-11-24, v4.2.0 on
+The v4.4.2 packages are built the same way as v4.2.0 but have not been run on a
+device yet. If you need a build that has been, use
+[v4.2.0](https://github.com/fragilesilver/DSperate/releases/tag/v4.2.0-muos).
+
+The tested packages were run on an RG35XX Pro (v4.0.1 on 2026-11-24, v4.2.0 on
 2026-12-02) and passed all of these checks:
 - a DS game boots;
 - an in-game save survives a reboot;
@@ -114,6 +120,10 @@ compatible between them.
 - **After a muOS update, install the package again.** The core definition on
   SD1 replaces muOS's own (the DS system's on Supernova, the whole core list on
   Andromeda). A stale copy can hide cores that a muOS update adds.
+- **Supernova's "Refresh Core Definitions" task removes DSperate.** It moves
+  every core definition on SD1, this package's included, into
+  `MUOS/info/manifest-backup/`. After running it, install the package again
+  to bring DSperate back.
 - **DSi games** use DSperate's exact timing model by default. Setting
   `[emu] timing` in `dsperate.ini` picks another model; DSperate then shows a
   notice at launch.
