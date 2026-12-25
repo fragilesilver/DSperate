@@ -15,14 +15,20 @@ Upstream's README, with the full feature list, is in
 
 | DSperate | muOS | Package | On device |
 |---|---|---|---|
-| **v4.4.2** | 2606.0 Andromeda | `dsperate-v4.4.2-andromeda.muxzip` | ✔ passed (RG35XX Pro) |
-| **v4.4.2** | 2612 Supernova | `dsperate-v4.4.2-supernova.muxzip` | ✔ passed (RG35XX Pro) |
+| **v4.6.0** | 2606.0 Andromeda | `dsperate-v4.6.0-andromeda.muxzip` | awaiting device test |
+| **v4.6.0** | 2612 Supernova | `dsperate-v4.6.0-supernova.muxzip` | awaiting device test |
+| v4.4.2 | 2606.0 Andromeda | `dsperate-v4.4.2-andromeda.muxzip` | ✔ passed (RG35XX Pro) |
+| v4.4.2 | 2612 Supernova | `dsperate-v4.4.2-supernova.muxzip` | ✔ passed (RG35XX Pro) |
 | v4.2.0 | 2606.0 Andromeda | `dsperate-v4.2.0-andromeda.muxzip` | ✔ passed (RG35XX Pro) |
 | v4.2.0 | 2612 Supernova | `dsperate-v4.2.0-supernova.muxzip` | ✔ passed (RG35XX Pro) |
 | v4.0.1 | 2606.0 Andromeda | `dsperate-v4.0.1-andromeda.muxzip` | ✔ passed (RG35XX Pro) |
 | v4.0.1 | 2612 Supernova | `dsperate-v4.0.1-supernova.muxzip` | ✔ passed (RG35XX Pro) |
 
-Each package was tested on an RG35XX Pro (v4.0.1 on 2026-11-24, v4.2.0 on
+v4.6.0 is a pre-release until it passes the same checks on the device, plus
+clean sound (DSperate now writes to ALSA directly), and the RetroAchievements
+sign-in described below.
+
+Each earlier package was tested on an RG35XX Pro (v4.0.1 on 2026-11-24, v4.2.0 on
 2026-12-02, v4.4.2 on 2026-12-10) and passed all of these checks:
 - a DS game boots;
 - an in-game save survives a reboot;
@@ -106,10 +112,31 @@ game with `[emu] save_file = srm` in `dsperate.ini`.
 The two emulators share in-game (battery) saves only. Save states are not
 compatible between them.
 
+## RetroAchievements
+
+RetroAchievements are off in DSperate by default, and while they are off the
+pause menu has no RETROACHIEVEMENTS page. To turn them on, set this in
+`dsperate.ini` (the `.config` folder is hidden in most file managers):
+
+```ini
+[cheevos]
+enabled = true
+```
+
+**Sign in once in RetroArch, not in DSperate.** DSperate's own sign-in does not
+last: up to v4.6.0 it never saves the login token, so every launch starts signed
+out. From the v4.6.0 package on, the launcher points DSperate at muOS's RetroArch
+config instead (`/opt/muos/share/info/config/retroarch.cfg`). If you have signed
+in under RetroArch's **Settings → Achievements**, DSperate picks up that login
+(`cheevos_username` and `cheevos_token` only, never the password) at every launch.
+
 ## Notes
 
 - **Video goes straight to the framebuffer** (`[video] sink = fbdev`). This skips
   the SDL2 that muOS ships for its own frontend.
+- **Sound goes straight to ALSA** (DSperate 4.6.0 and later, with the starting
+  config's `[audio] driver = alsa`). If sound crackles or stops, setting
+  `DS_AUDIO_SDL=1` in the launcher brings back SDL's audio device.
 - **Face buttons.** muOS's default *Retro* control scheme already lays the
   buttons out Nintendo-style, so the starting config maps the face buttons
   one-to-one. If you switch the content's control scheme to *Modern*, remove the
